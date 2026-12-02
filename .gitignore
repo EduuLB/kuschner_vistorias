@@ -5,6 +5,7 @@ node_modules/
 # Variáveis de ambiente
 .env
 .env.*
+!.env.example
 
 # Arquivos gerados pelo Vite
 dist/

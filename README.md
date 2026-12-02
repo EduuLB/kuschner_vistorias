@@ -1,6 +1,8 @@
-# Sistema de Vistorias Veiculares
+# Kurschner Vistorias Cautelares
 
-Sistema web para gerenciamento de vistorias de veículos, desenvolvido como projeto Full Stack.
+Site de página única da Kurschner Vistorias Cautelares (Navegantes, Itajaí e região): apresenta o serviço,
+fotos de vistorias reais, o laudo de exemplo e um formulário de cotação que grava o pedido e abre o
+WhatsApp do Matheus com a mensagem pronta.
 
 ## Tecnologias utilizadas
 
@@ -8,8 +10,6 @@ Sistema web para gerenciamento de vistorias de veículos, desenvolvido como proj
 - React
 - Vite
 - JavaScript
-- Axios
-- React Router DOM
 
 ### Backend
 - Node.js
@@ -24,25 +24,40 @@ Sistema web para gerenciamento de vistorias de veículos, desenvolvido como proj
 ## Estrutura do projeto
 
 ```text
-site-vistorias/
+kuschner_vistorias/
 │
 ├── frontend/
+│   ├── public/fotos/          # fotos das vistorias
 │   └── src/
+│       ├── components/        # seções da página (Topo, Vistorias, Laudo, Dúvidas, Rodapé...)
+│       ├── config.js          # telefone, WhatsApp e e-mail do site
+│       └── App.jsx
 │
 ├── backend/
-│   ├── config/
+│   ├── config/db.js           # conexão com o MySQL
 │   ├── controllers/
+│   ├── middlewares/           # limite de pedidos por IP
 │   ├── routes/
 │   ├── services/
+│   ├── public/laudo/          # páginas do laudo de exemplo e o PDF
 │   ├── app.js
 │   ├── server.js
-│   └── package.json
+│   └── .env.example
 │
 ├── database/
+│   ├── schema.sql             # banco, tabelas e páginas do laudo
+│   └── usuario-dev.sql        # usuário do banco para desenvolvimento
 │
 ├── .gitignore
 └── README.md
 ```
+
+## API
+
+| Método | Rota             | O que faz |
+| ------ | ---------------- | --------- |
+| POST   | `/api/cotacoes`  | Grava um pedido de cotação (`tipo`, `nome`, `modelo`, `telefone`, `ano`, `cidade`). Até 5 pedidos por minuto por IP. |
+| GET    | `/api/laudo`     | Lista as páginas do laudo de exemplo e o link do PDF. |
 
 ## Requisitos para execução
 
@@ -56,32 +71,70 @@ site-vistorias/
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
-cd site-vistorias
+git clone https://github.com/EduuLB/kuschner_vistorias.git
+cd kuschner_vistorias
 ```
 
-### 2. Instalar as dependências do frontend
+### 2. Criar o banco de dados
+
+Como administrador do MySQL:
+
+```bash
+sudo mysql < database/schema.sql
+sudo mysql < database/usuario-dev.sql
+```
+
+O primeiro cria o banco `site_vistorias` com as tabelas `cotacoes` e `laudo_paginas`.
+O segundo cria o usuário `kurschner` usado em desenvolvimento.
+
+### 3. Configurar as variáveis de ambiente
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Em produção, troque `DB_USER` e `DB_PASSWORD` por um usuário com senha própria.
+
+### 4. Instalar as dependências
+
+```bash
+cd backend && npm install
+cd ../frontend && npm install
+```
+
+## Como rodar
+
+### Desenvolvimento
+
+Em um terminal, o backend (porta 3000):
+
+```bash
+cd backend
+npm run dev
+```
+
+Em outro, o frontend (porta 5173), que repassa `/api` e `/laudo` para o backend:
 
 ```bash
 cd frontend
-npm install
+npm run dev
 ```
 
-### 3. Instalar as dependências do backend
+Acesse http://localhost:5173.
+
+### Produção
+
+O backend também entrega o site compilado:
 
 ```bash
-cd ../backend
-npm install
+cd frontend && npm run build
+cd ../backend && npm start
 ```
 
-### 4. Configurar o banco de dados
+Acesse http://localhost:3000.
 
-Criar o banco de dados no MySQL:
+## Ver os pedidos de cotação
 
-```sql
-CREATE DATABASE site_vistorias;
+```bash
+sudo mysql site_vistorias -e "SELECT * FROM cotacoes ORDER BY criado_em DESC LIMIT 20;"
 ```
-
-### 5. Configurar as variáveis de ambiente
-
-Criar um arquivo `.env` dentro da pasta `backend`, utilizando como referência o arquivo `.

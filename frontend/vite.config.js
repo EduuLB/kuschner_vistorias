@@ -8,4 +8,11 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    // Em desenvolvimento, repassa a API e as imagens do laudo para o backend Express.
+    proxy: {
+      '/api': 'http://localhost:3000',
+      '/laudo': 'http://localhost:3000',
+    },
+  },
 })
