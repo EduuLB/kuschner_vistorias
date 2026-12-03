@@ -22,7 +22,12 @@ function Laudo() {
     fetch(`${API_URL}/api/laudo`)
       .then((resposta) => (resposta.ok ? resposta.json() : Promise.reject(resposta.status)))
       .then((dados) => {
-        if (dados.paginas?.length) setPaginas(dados.paginas)
+        if (dados.paginas?.length) {
+          setPaginas(dados.paginas.map(pagina => ({
+            ...pagina,
+            imagem: `${API_URL}${pagina.imagem}`
+          })))
+        }
         if (dados.pdf) setPdf(`${API_URL}${dados.pdf}`)
       })
       .catch((erro) => console.warn('Laudo carregado sem a API:', erro))
