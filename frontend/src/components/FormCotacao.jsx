@@ -31,6 +31,8 @@ function montarMensagem(tipo, dados) {
   return linhas.join('\n')
 }
 
+const API_URL = import.meta.env.VITE_API_URL || ''
+
 function FormCotacao() {
   const [tipo, setTipo] = useState('rapida')
   const [dados, setDados] = useState(VAZIO)
@@ -66,7 +68,7 @@ function FormCotacao() {
     setStatus('enviando')
 
     try {
-      const resposta = await fetch('/api/cotacoes', {
+      const resposta = await fetch(`${API_URL}/api/cotacoes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tipo, ...dados, site: armadilha }),

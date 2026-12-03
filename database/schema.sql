@@ -1,10 +1,6 @@
 -- Banco do site Kurschner Vistorias.
 -- Rodar como administrador do MySQL:  sudo mysql < database/schema.sql
 
-CREATE DATABASE IF NOT EXISTS site_vistorias
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
 USE site_vistorias;
 
 -- Pedidos de cotação enviados pelo formulário do site.

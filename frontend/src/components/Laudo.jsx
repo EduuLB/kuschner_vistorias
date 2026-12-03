@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 
 const TOTAL_PAGINAS = 16
 
+
+const API_URL = import.meta.env.VITE_API_URL || ''
+
 // Usado se a API não responder: as imagens continuam no servidor.
 const PAGINAS_PADRAO = Array.from({ length: TOTAL_PAGINAS }, (_, i) => ({
   numero: i + 1,
@@ -9,17 +12,18 @@ const PAGINAS_PADRAO = Array.from({ length: TOTAL_PAGINAS }, (_, i) => ({
   descricao: '',
 }))
 
+
 function Laudo() {
   const [paginas, setPaginas] = useState(PAGINAS_PADRAO)
-  const [pdf, setPdf] = useState('/laudo/laudo-exemplo.pdf')
+  const [pdf, setPdf] = useState(`${API_URL}/laudo/laudo-exemplo.pdf`)
   const [indice, setIndice] = useState(0)
 
   useEffect(() => {
-    fetch('/api/laudo')
+    fetch(`${API_URL}/api/laudo`)
       .then((resposta) => (resposta.ok ? resposta.json() : Promise.reject(resposta.status)))
       .then((dados) => {
         if (dados.paginas?.length) setPaginas(dados.paginas)
-        if (dados.pdf) setPdf(dados.pdf)
+        if (dados.pdf) setPdf(`${API_URL}${dados.pdf}`)
       })
       .catch((erro) => console.warn('Laudo carregado sem a API:', erro))
   }, [])
