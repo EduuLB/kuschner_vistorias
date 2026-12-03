@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const rotas = require('./routes');
+const pool = require('./config/db');
 
 const app = express();
 
@@ -26,6 +27,16 @@ app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
 
 app.get('/', (req, res) => {
     res.send('API do sistema de vistorias funcionando!');
+});
+
+app.get('/teste-db', async (req, res) => {
+    try {
+        await pool.query('SELECT 1');
+        res.send('Banco de dados conectado com sucesso!');
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Erro ao conectar ao banco de dados');
+    }
 });
 
 module.exports = app;
