@@ -1,0 +1,155 @@
+/* Painel /admin: pensado primeiro para o celular do Matheus. */
+.admin-cabecalho {
+  justify-content: space-between;
+}
+
+.admin {
+  max-width: 760px;
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.admin h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.admin-login {
+  max-width: 360px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-filtros button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.admin-quantidade {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--linha);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-vazio {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 15px;
+}
+
+.admin-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pedido {
+  border: 1.5px solid var(--linha);
+  border-left: 5px solid var(--vermelho);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pedido-respondido {
+  border-left-color: #d97706;
+}
+
+.pedido-fechado {
+  border-left-color: var(--verde);
+}
+
+.pedido-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 17px;
+}
+
+.pedido-tipo {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+.pedido-veiculo,
+.pedido-meta {
+  margin: 0;
+}
+
+.pedido-meta {
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.pedido-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pedido-situacao {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1.5px solid #c9cdd3;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  color: var(--tinta);
+}
+
+@media (max-width: 640px) {
+  .admin {
+    padding-top: 20px;
+  }
+
+  .admin h1 {
+    font-size: 22px;
+  }
+
+  .admin-filtros button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .pedido-acoes .botao {
+    flex: 1;
+  }
+
+  .pedido-situacao {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}

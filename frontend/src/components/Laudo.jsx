@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react'
+import { API_URL } from '../config'
 
 const TOTAL_PAGINAS = 16
-
-
-const API_URL = import.meta.env.VITE_API_URL || ''
 
 // Usado se a API não responder: as imagens continuam no servidor.
 const PAGINAS_PADRAO = Array.from({ length: TOTAL_PAGINAS }, (_, i) => ({
   numero: i + 1,
-  imagem: `/laudo/laudo-${String(i + 1).padStart(2, '0')}.jpg`,
+  imagem: `${API_URL}/laudo/laudo-${String(i + 1).padStart(2, '0')}.jpg`,
   descricao: '',
 }))
-
 
 function Laudo() {
   const [paginas, setPaginas] = useState(PAGINAS_PADRAO)

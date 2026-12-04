@@ -1,3 +1,6 @@
+// Endereço do backend quando ele roda em outro domínio (deploy no Railway). Vazio = mesmo servidor.
+export const API_URL = import.meta.env.VITE_API_URL || ''
+
 export const CONTATO = {
   whatsapp: '5547996935940',
   telefone: '(47) 99693-5940',

@@ -40,4 +40,32 @@ async function criarCotacao({ tipo, nome, modelo, telefone, ano, cidade }) {
     return resultado.insertId;
 }
 
-module.exports = { validarCotacao, criarCotacao };
+const STATUS = ['novo', 'respondido', 'fechado'];
+const LIMITE_LISTA = 200;
+
+// status null = todos os pedidos. Mais recentes primeiro.
+async function listarCotacoes(status) {
+    const filtro = status ? 'WHERE status = ?' : '';
+    const [linhas] = await db.query(
+        `SELECT id, tipo, nome, modelo, telefone, ano, cidade, status, criado_em
+           FROM cotacoes ${filtro}
+          ORDER BY criado_em DESC, id DESC
+          LIMIT ${LIMITE_LISTA}`,
+        status ? [status] : []
+    );
+    return linhas;
+}
+
+async function contarPorStatus() {
+    const [linhas] = await db.query('SELECT status, COUNT(*) AS total FROM cotacoes GROUP BY status');
+    const contagem = Object.fromEntries(STATUS.map((status) => [status, 0]));
+    for (const { status, total } of linhas) contagem[status] = Number(total);
+    return contagem;
+}
+
+async function atualizarStatus(id, status) {
+    const [resultado] = await db.execute('UPDATE cotacoes SET status = ? WHERE id = ?', [status, id]);
+    return resultado.affectedRows > 0;
+}
+
+module.exports = { STATUS, validarCotacao, criarCotacao, listarCotacoes, contarPorStatus, atualizarStatus };

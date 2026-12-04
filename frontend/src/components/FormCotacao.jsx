@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { linkWhatsApp } from '../config'
+import { API_URL, linkWhatsApp } from '../config'
 import IconeWhatsApp from './IconeWhatsApp'
 
 const VAZIO = { nome: '', modelo: '', telefone: '', ano: '', cidade: '' }
@@ -30,8 +30,6 @@ function montarMensagem(tipo, dados) {
   if (tipo === 'completa' && dados.cidade.trim()) linhas.push(`Cidade do carro: ${dados.cidade.trim()}`)
   return linhas.join('\n')
 }
-
-const API_URL = import.meta.env.VITE_API_URL || ''
 
 function FormCotacao() {
   const [tipo, setTipo] = useState('rapida')

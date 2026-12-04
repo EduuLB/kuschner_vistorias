@@ -12,8 +12,10 @@ CREATE TABLE IF NOT EXISTS cotacoes (
   telefone   VARCHAR(11)  NOT NULL,
   ano        SMALLINT UNSIGNED NULL,
   cidade     VARCHAR(80)  NULL,
+  status     ENUM('novo', 'respondido', 'fechado') NOT NULL DEFAULT 'novo',
   criado_em  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_cotacoes_criado_em (criado_em)
+  INDEX idx_cotacoes_criado_em (criado_em),
+  INDEX idx_cotacoes_status (status)
 );
 
 -- Páginas do laudo de exemplo exibidas no site (imagens em backend/public/laudo).

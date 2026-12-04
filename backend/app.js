@@ -23,7 +23,13 @@ app.use('/laudo', express.static(path.join(__dirname, 'public', 'laudo'), { maxA
 app.use('/api', rotas);
 
 // Em produção o backend também entrega o site já compilado (npm run build no frontend).
-app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
+const pastaSite = path.join(__dirname, '..', 'frontend', 'dist');
+app.use(express.static(pastaSite));
+
+// O painel é a mesma aplicação React, servida pelo index.html.
+app.get('/admin', (req, res, next) => {
+    res.sendFile(path.join(pastaSite, 'index.html'), (erro) => erro && next());
+});
 
 app.get('/', (req, res) => {
     res.send('API do sistema de vistorias funcionando!');
